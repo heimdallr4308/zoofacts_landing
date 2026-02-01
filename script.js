@@ -5,6 +5,7 @@ function setTheme(theme) {
     htmlElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
     updateImages(theme);
+    updateFavicon(theme);
     themeCheckbox.checked = (theme === 'dark');
 }
 
@@ -12,6 +13,16 @@ themeCheckbox.addEventListener('change', () => {
     const newTheme = themeCheckbox.checked ? 'dark' : 'light';
     setTheme(newTheme);
 })
+
+function updateFavicon(theme) {
+    const favicon = document.getElementById('favicon');
+    if (!favicon) return;
+    if (theme == 'dark') {
+        favicon.href = 'img/logo_dark.svg';
+    } else {
+        favicon.href = 'img/logo_light.svg';
+    }
+}
 
 function updateImages(theme) {
     const images = document.querySelectorAll('img');
